@@ -115,6 +115,29 @@ jobs:
             echo "Signing secrets not configured; producing debug-signed test APKs."
           fi
 
+      - name: Configure Gradle Maven Central mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat <<'EOF' > ~/.gradle/init.d/mirrors.gradle
+          beforeSettings { settings ->
+              settings.pluginManagement {
+                  repositories {
+                      maven { url = "https://maven-central.storage-download.googleapis.com/maven2/" }
+                  }
+              }
+              settings.dependencyResolutionManagement {
+                  repositories {
+                      maven { url = "https://maven-central.storage-download.googleapis.com/maven2/" }
+                      all { repo ->
+                          if (repo instanceof MavenArtifactRepository && repo.url.toString().contains("repo.maven.apache.org")) {
+                              repo.setUrl("https://maven-central.storage-download.googleapis.com/maven2/")
+                          }
+                      }
+                  }
+              }
+          }
+          EOF
+
       - name: Build Universal Release APK
         run: flutter build apk --release
 
