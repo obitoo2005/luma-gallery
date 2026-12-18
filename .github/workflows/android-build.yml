@@ -122,11 +122,15 @@ jobs:
           beforeSettings { settings ->
               settings.pluginManagement {
                   repositories {
+                      google()
                       maven { url = "https://maven-central.storage-download.googleapis.com/maven2/" }
+                      gradlePluginPortal()
+                      mavenCentral()
                   }
               }
               settings.dependencyResolutionManagement {
                   repositories {
+                      google()
                       maven { url = "https://maven-central.storage-download.googleapis.com/maven2/" }
                       all { repo ->
                           if (repo instanceof MavenArtifactRepository && repo.url.toString().contains("repo.maven.apache.org")) {
