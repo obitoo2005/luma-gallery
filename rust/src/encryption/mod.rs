@@ -262,7 +262,7 @@ fn decrypt_stream(
             return Err("Vault file length mismatch".to_owned());
         }
         hasher.update(&plain);
-        if let Some(writer) = sink {
+        if let Some(writer) = sink.as_deref_mut() {
             writer
                 .write_all(&plain)
                 .map_err(|e| format!("Could not write output: {e}"))?;
