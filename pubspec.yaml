@@ -1,0 +1,59 @@
+name: luma_gallery
+description: "Luma Gallery — a private, offline-first Android photo and video gallery with shader-based Liquid Glass."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # UI / state / navigation
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.8.1
+  dynamic_color: ^1.7.0
+  cupertino_icons: ^1.0.8
+  material_ui: ^1.1.0
+
+  # Media + platform
+  photo_manager: ^3.7.1
+  video_player: ^2.9.5
+  share_plus: ^10.1.4
+  local_auth: ^2.3.0
+  package_info_plus: ^8.3.0
+
+  # Storage
+  drift: ^2.26.1
+  sqlite3_flutter_libs: ^0.5.28
+  path_provider: ^2.1.5
+  path: ^1.9.1
+  shared_preferences: ^2.5.3
+
+  # Utilities
+  collection: ^1.19.1
+  intl: ^0.20.2
+  crypto: ^3.0.6
+
+  # Rust engine
+  flutter_rust_bridge: 2.11.1
+  rust_lib_luma_gallery:
+    path: rust_builder
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.4.15
+  drift_dev: ^2.26.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+  shaders:
+    - shaders/liquid_glass.frag
+    - shaders/editor_preview.frag

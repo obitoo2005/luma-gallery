@@ -1,0 +1,40 @@
+[package]
+name = "rust_lib_luma_gallery"
+version = "0.1.0"
+edition = "2021"
+description = "Platform-independent Rust processing engine for Luma Gallery"
+publish = false
+
+[lib]
+name = "rust_lib_luma_gallery"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+flutter_rust_bridge = "=2.11.1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp", "tiff", "ico"] }
+fast_image_resize = "5"
+kamadak-exif = "0.6"
+rayon = "1.10"
+blake3 = "1.5"
+aes-gcm = { version = "0.10", features = ["stream"] }
+zeroize = "1.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hmac = "0.12"
+pbkdf2 = "0.12"
+rand = "0.8"
+img-parts = "0.3"
+thiserror = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
