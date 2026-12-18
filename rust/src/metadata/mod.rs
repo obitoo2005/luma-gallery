@@ -38,7 +38,7 @@ fn ascii(field: &exif::Field) -> String {
     }
 }
 
-fn get<'a>(exif: &'a exif::Exif, tag: Tag) -> Option<&'a exif::Field> {
+fn get(exif: &exif::Exif, tag: Tag) -> Option<&exif::Field> {
     exif.get_field(tag, In::PRIMARY)
 }
 

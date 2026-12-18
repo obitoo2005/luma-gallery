@@ -63,7 +63,7 @@ pub fn to_hex(bytes: &[u8]) -> String {
 }
 
 pub fn from_hex(text: &str) -> Result<Vec<u8>, String> {
-    if text.len() % 2 != 0 {
+    if !text.len().is_multiple_of(2) {
         return Err("Hex string has odd length".to_owned());
     }
     let bytes = text.as_bytes();
@@ -238,7 +238,7 @@ fn decrypt_stream(
             .read_exact(&mut len_bytes)
             .map_err(|_| "Vault file is truncated".to_owned())?;
         let len = u32::from_le_bytes(len_bytes) as usize;
-        if len > CHUNK + TAG || len < TAG {
+        if !(TAG..=CHUNK + TAG).contains(&len) {
             return Err("Vault file is corrupted".to_owned());
         }
         let mut chunk = vec![0u8; len];
@@ -262,7 +262,7 @@ fn decrypt_stream(
             return Err("Vault file length mismatch".to_owned());
         }
         hasher.update(&plain);
-        if let Some(writer) = sink.as_deref_mut() {
+        if let Some(writer) = sink {
             writer
                 .write_all(&plain)
                 .map_err(|e| format!("Could not write output: {e}"))?;
@@ -276,7 +276,7 @@ fn decrypt_stream(
     if remaining != 0 {
         return Err("Vault file is truncated".to_owned());
     }
-    if let Some(writer) = sink.as_deref_mut() {
+    if let Some(writer) = sink {
         writer
             .flush()
             .map_err(|e| format!("Could not flush output: {e}"))?;

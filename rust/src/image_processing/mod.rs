@@ -314,7 +314,7 @@ pub fn apply_edit(
 
 /// Small helpers kept here so transforms are consistent across modules.
 pub fn transform_rotate(image: DynamicImage, degrees: i32) -> DynamicImage {
-    match ((degrees % 360) + 360) % 360 {
+    match degrees.rem_euclid(360) {
         90 => image.rotate90(),
         180 => image.rotate180(),
         270 => image.rotate270(),
@@ -362,22 +362,28 @@ mod tests {
 
     #[test]
     fn rotation_swaps_dimensions() {
-        let mut adj = Adjustments::default();
-        adj.rotation_degrees = 90;
+        let adj = Adjustments {
+            rotation_degrees: 90,
+            ..Default::default()
+        };
         let out = apply_edit(test_image(), &adj, &[]).unwrap();
         assert_eq!((out.width(), out.height()), (40, 64));
     }
 
     #[test]
     fn crop_quadrant_and_warm_adjustment_change_output() {
-        let mut adj = Adjustments::default();
-        adj.crop_left = 0.5;
-        adj.crop_right = 1.0;
+        let adj = Adjustments {
+            crop_left: 0.5,
+            crop_right: 1.0,
+            ..Default::default()
+        };
         let cropped = apply_edit(test_image(), &adj, &[]).unwrap();
         assert_eq!((cropped.width(), cropped.height()), (32, 40));
 
-        let mut warm = Adjustments::default();
-        warm.temperature = 1.0;
+        let warm = Adjustments {
+            temperature: 1.0,
+            ..Default::default()
+        };
         let a = test_image().to_rgb8();
         let b = apply_edit(test_image(), &warm, &[]).unwrap().to_rgb8();
         let mut delta_r = 0i32;
@@ -392,8 +398,10 @@ mod tests {
 
     #[test]
     fn matrix_and_vignette_apply() {
-        let mut adj = Adjustments::default();
-        adj.vignette = 1.0;
+        let adj = Adjustments {
+            vignette: 1.0,
+            ..Default::default()
+        };
         let v = apply_edit(test_image(), &adj, &[]).unwrap().to_rgb8();
         let center = v.get_pixel(32, 20)[0];
         let corner = v.get_pixel(0, 0)[0];

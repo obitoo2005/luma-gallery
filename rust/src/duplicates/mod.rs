@@ -131,12 +131,13 @@ pub fn find_duplicate_groups(items: &[DupScanItem], similar_threshold: u32) -> V
             }
         })
         .collect();
-    similar.sort_by(|a, b| b.ids.len().cmp(&a.ids.len()));
+    similar.sort_by_key(|a| std::cmp::Reverse(a.ids.len()));
     groups.extend(similar);
     groups
 }
 
 /// Returns the Hamming distance between two hex pHashes, or 64 when invalid.
+#[cfg(test)]
 pub fn phash_distance(a: &str, b: &str) -> u32 {
     match (hashing::parse_phash(a), hashing::parse_phash(b)) {
         (Some(x), Some(y)) => hashing::hamming(x, y),
